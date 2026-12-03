@@ -10,10 +10,13 @@
 | 4 | `publish-policy` | generation |
 | 5 | `stage-catalog` | revision, created |
 | 6 | `publish-policy` | HTTP 409 |
-| 7 | `interleave-previews` | candidate_count, query, deadline |
+| 7 | `interleave-previews` | candidate_count, query, deadline, basis（mode=interleave，平票） |
 | 8 | `record-signal` | HTTP 422 |
 | 9 | `record-signal` | inserted |
 | 10 | `record-signal` | inserted |
-| 11 | `read-preview-credit` | credited_team, selection |
-| 12 | `summarize-preview-experiment` | comparable |
-| 13 | `interleave-previews` | HTTP 409 |
+| 11 | `read-preview-credit` | credited_team, selection, counted |
+| 12 | `summarize-preview-experiment` | comparable, votes, leader |
+| 13 | `interleave-previews` | basis（mode=winner，领先方排序） |
+| 14 | `record-signal` | inserted（胜方榜点击仍记录） |
+| 15 | `read-preview-credit` | mode=winner, counted=false |
+| 16 | `interleave-previews` | HTTP 409 |

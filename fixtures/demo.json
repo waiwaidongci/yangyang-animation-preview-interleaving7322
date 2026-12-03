@@ -239,7 +239,62 @@
       "generation": 1
     },
     "expect": {
-      "comparable": 1
+      "comparable": 1,
+      "votes": {
+        "editorial": 1,
+        "render-aware": 0
+      },
+      "leader": "editorial"
+    }
+  },
+  {
+    "action": "interleave-previews",
+    "data": {
+      "key": "main",
+      "decision": "preview2",
+      "time": 140,
+      "visitor": "editor-b",
+      "query": "walk cycle"
+    },
+    "expect": {
+      "basis": {
+        "generation": 1,
+        "mode": "winner",
+        "leader": "editorial",
+        "votes": {
+          "editorial": 1,
+          "render-aware": 0
+        }
+      }
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "tap-2",
+      "subject": "preview2",
+      "kind": "preview-click",
+      "time": 145,
+      "value": 1,
+      "details": {
+        "id": "walk-line",
+        "visitor": "editor-b",
+        "team": "editorial"
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "read-preview-credit",
+    "data": {
+      "decision": "preview2"
+    },
+    "expect": {
+      "mode": "winner",
+      "counted": false,
+      "credited_team": null
     }
   },
   {

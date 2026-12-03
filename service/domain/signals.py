@@ -109,6 +109,25 @@ def window(db, subject, kind, start, end, limit=250):
              "details": decode(row["details"].encode())} for row in rows]
 
 
+def ordered(db, subject, kind, start=None, end=None, limit=250):
+    """Observations credited to a subject: earliest event time, ties by receipt (event) identifier."""
+    subject = identifier(subject)
+    kind = identifier(kind)
+    query = "SELECT event,at,value,details FROM observation WHERE subject=? AND kind=?"
+    params = [subject, kind]
+    if start is not None:
+        query += " AND at>=?"
+        params.append(number(start))
+    if end is not None:
+        query += " AND at<=?"
+        params.append(number(end))
+    query += " ORDER BY at ASC, event ASC LIMIT ?"
+    params.append(number(limit, 1, 1000))
+    return [{"receipt": row["event"], "event": row["event"], "time": row["at"],
+             "value": row["value"], "details": decode(row["details"].encode())}
+            for row in db.execute(query, params)]
+
+
 def summarize(rows):
     if not rows:
         return {"count": 0, "total": 0, "median": None, "minimum": None, "maximum": None, "latest": None}
